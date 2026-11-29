@@ -1,0 +1,19 @@
+{
+  "scenario": "s1_iso_call",
+  "arm": "static-cake",
+  "seed": 2,
+  "duration_s": 60,
+  "call_p50_ms": 10.15465,
+  "call_p95_ms": 10.5185768,
+  "call_late_transient_pct": 0.01,
+  "call_late_steady_pct": 0.0,
+  "call_late_pct": 0.006,
+  "voice_mos": 4.374,
+  "call_family": "IPv6",
+  "bulk_mbps": 88.016,
+  "bulk_pct_of_link": 88.02,
+  "controller_cpu_pct": 1.634,
+  "rate_changes": 0,
+  "rate_changes_per_min": 0.0,
+  "verifications": []
+}

@@ -1,0 +1,20 @@
+{
+  "generated": "2026-11-28 23:21:01",
+  "dataset": {
+    "source": "synthetic flows from pathqos.traffic.models (seeded)",
+    "seed": 7,
+    "flows": 6000,
+    "per_class": 1500,
+    "test_fraction": 0.3,
+    "window_s": 3.0,
+    "file": "data/flows_synthetic.csv"
+  },
+  "model": {
+    "type": "RandomForest(200 trees, depth 14) + isotonic calibration (3-fold)",
+    "train_seconds": 1.25,
+    "inference_ms_per_flow": 103.255
+  },
+  "tau": 0.75,
+  "macro_f1": 0.9622102788041653,
+  "ece": 0.014582381020526636
+}

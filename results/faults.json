@@ -1,0 +1,29 @@
+{
+  "generated": "2026-11-29 00:22:33",
+  "trials": 1,
+  "bad_rate": {
+    "runs": [
+      {
+        "outcome": "rolled_back",
+        "detect_s": 2.0005,
+        "restore_s": 0.0659,
+        "readback_after_restore": true,
+        "pre_p95_ms": 10.19,
+        "post_p95_ms": 60.74
+      }
+    ],
+    "rolled_back": 1,
+    "detect_s_median": 2.001,
+    "restore_s_median": 0.066
+  },
+  "watchdog": {
+    "runs": [
+      {
+        "safe_state_s": 1.564,
+        "timeout_s": 1.5
+      }
+    ],
+    "safe_state_s_median": 1.564
+  },
+  "invalid_rate": "rejected by the safety shield before any kernel change (tests/test_faults.py)"
+}

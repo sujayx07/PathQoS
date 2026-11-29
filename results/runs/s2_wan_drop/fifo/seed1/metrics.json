@@ -1,0 +1,23 @@
+{
+  "scenario": "s2_wan_drop",
+  "arm": "fifo",
+  "seed": 1,
+  "duration_s": 70,
+  "call_p50_ms": 160.237927,
+  "call_p95_ms": 803.403356,
+  "call_late_transient_pct": 95.249,
+  "call_late_steady_pct": 100.0,
+  "call_late_pct": 97.819,
+  "voice_mos": 1.008,
+  "call_family": "IPv4",
+  "drop_peak_ms": 1360.1522846,
+  "drop_late_pct": 100.0,
+  "recovery_s": null,
+  "recovered": false,
+  "bulk_mbps": 64.253,
+  "bulk_pct_of_link": 64.25,
+  "controller_cpu_pct": 1.564,
+  "rate_changes": 0,
+  "rate_changes_per_min": 0.0,
+  "verifications": []
+}

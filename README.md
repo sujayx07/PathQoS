@@ -1,108 +1,73 @@
-# PathQoS: Intent-Aware Adaptive QoS Engine
+# PathQoS
 
-> **Your network should protect the experience, not just prioritize packets.**
-> *Others apply QoS. PathQoS proves what changed—and why.*
+**An intent-aware, self-verifying adaptive QoS controller for home broadband, built and demonstrated on Linux.**
+Tata Elxsi TELIPORT Season 4 · Case Study 3.
 
-PathQoS is an intent-aware, privacy-first adaptive QoS concept for home and small-office broadband. It observes traffic metadata without payload snooping, dynamically estimates changing WAN link capacity, issues temporary bounded intent leases, and audits real latency impact with an automated closed-loop rollback watchdog.
+A shaper is only as good as its rate setting. PathQoS keeps the Linux shaper matched to a changing line
+rate, classifies traffic from packet headers only (with a confidence score and user correction), honours
+temporary user intent ("protect my work call for 45 minutes") without starving the rest of the house, and
+checks every policy change before keeping it. A separate watchdog restores a known-safe configuration if the
+controller fails.
 
----
+Everything runs in a four-namespace Linux testbed: home devices → router → emulated ISP (TBF line rate +
+deep modem buffer) → servers.
 
-## Key Features
+## Quick start
 
-1. **Deterministic QoS Simulation Lab (Centerpiece)**:
-   - 3 Test Scenarios: *ISO Download + Work Call*, *Dynamic WAN Drop (100 → 20 Mbps)*, and *Three 4K TVs + Competitive Gaming*.
-   - 3 Enforcement Modes compared under identical offered traffic seeds:
-     - **Unmanaged (FIFO)**: Demonstrates severe bufferbloat latency spikes (> 180ms) and tail drops.
-     - **Deterministic Baseline (Fixed CAKE)**: Demonstrates modem buffer overflow when link capacity drops below static configuration.
-     - **PathQoS Concept**: Demonstrates passive Kalman RTT tracking, automated rate re-clamping, and sub-15ms p95 latency preservation.
-   - 7 Performance Metrics: p95 Latency, Jitter, Packet Loss, Throughput, Queue Delay, Jain's Fairness Index, and Router CPU Overhead.
-   - Dynamic plain-language policy explanations and exact Linux `tc` netlink command diffs.
-
-2. **Intent Lease Playground**:
-   - Issue temporary, auto-expiring 15–45 minute quality agreements for Work Calls, Gaming, or 4K Streaming.
-   - Real-time conflict handling when aggregate lease demands exceed estimated link bandwidth.
-
-3. **Policy Verification & Rollback Timeline**:
-   - 5-stage closed loop: **Snapshot → Apply → Read back → Verify → Commit or Roll back**.
-   - Automated watchdog restores previous known-good snapshots in < 5ms if latency or packet loss invariants fail.
-
-4. **Architecture Explorer**:
-   - 6 modular subsystems: M1 (Metadata Capture), M2 (Classifier & Confidence), M3 (Capacity Estimator), M4 (Policy Engine), M5 (Enforcement Agent), and M6 (Verifier & Watchdog).
-   - Clean separation between Data Plane (kernel eBPF / tc-cake) and Control Plane (user-space Rust daemon).
-   - Transparent hardware and Wi-Fi AP telemetry boundaries.
-
----
-
-## Tech Stack
-
-- **Framework**: Next.js 15+ (App Router)
-- **Language**: TypeScript (Strict Mode)
-- **Styling**: Tailwind CSS v4 (Light-first visual system, zero-pill discipline)
-- **Icons**: Lucide React
-- **Testing**: Node.js built-in test runner (`node:test`, `node:assert/strict`) run via `tsx`
-- **Linting**: ESLint 9+
-
----
-
-## Quick Start
-
-### 1. Install Dependencies
 ```bash
+# Linux / WSL2 Ubuntu 24.04, once
+sudo bash scripts/setup.sh
+
+sudo ./demo.sh test      # 26 tests incl. fault injection on the real testbed
+sudo ./demo.sh all       # 5 arms x 3 scenarios x 3 seeds + A/A runs -> results/report.html
+sudo ./demo.sh serve     # live controller + API on 127.0.0.1:8000
+```
+
+```powershell
+# dashboard (Windows or Linux)
 npm install
+npm run dev              # http://localhost:3000
 ```
 
-### 2. Run Local Development Server
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Full instructions, exact versions and troubleshooting: [docs/SETUP.md](docs/SETUP.md).
 
-### 3. Run Unit Tests
-```bash
-npx --yes tsx --test tests/simulation.test.ts
-```
+## What is in the repository
 
-### 4. Build for Production
-```bash
-npm run build
-npm start
-```
+| Path | What |
+|---|---|
+| `pathqos/netbed/` | testbed topology (namespaces, veths, TBF/netem bottleneck) and dependency checker |
+| `pathqos/controller/` | C1 observer · C2 classifier · C3 estimator · C4 policy/intents · C5 enforcer + verifier · C6 watchdog · core loop · daemon/API |
+| `pathqos/traffic/` | seeded traffic models and generators (call, game, streaming) |
+| `pathqos/eval/` | classifier training, scenario engine, batch runner, metrics, report |
+| `scenarios/*.yaml` | S1 ISO + call (IPv6), S2 WAN drop 100 → 20 → 100 Mbps, S3 3 TVs + gaming |
+| `tests/` | privacy boundary, policy/intents, estimator, fault injection (needs root) |
+| `app/`, `components/`, `lib/` | Next.js console: live view, policy & verification, experiments, event log, system |
+| `results/` | generated by `demo.sh all`: `summary.json`, `report.html`, `runs.csv`, per-run data |
+| `docs/` | [setup](docs/SETUP.md), [architecture](docs/ARCHITECTURE.md), [modules](docs/MODULES.md), [known limitations](docs/KNOWN_LIMITATIONS.md) |
 
----
+## Compared arms (same seeds)
 
-## Project Structure
+`fifo` (no shaping) · `static-cake` (95 % of plan) · `adaptive-cake` (delay-based estimator on CAKE) ·
+`rules` (estimator + HTB classes + rules classifier + intents) · `pathqos` (same, with the ML classifier).
+`rules` vs `pathqos` isolates what the ML classifier adds.
 
-```
-├── app/
-│   ├── globals.css          # Tailwind CSS v4 root configuration
-│   ├── layout.tsx           # Metadata, OpenGraph & root HTML structure
-│   ├── page.tsx             # Main page assembly & state management
-│   └── api/
-│       └── download/
-│           └── route.ts     # Direct endpoint to download project zip
-├── components/
-│   ├── architecture/        # M1-M6 Subsystem Explorer
-│   ├── footer/              # RFC references & licensing notice
-│   ├── hero/                # Hero section & interactive topology
-│   ├── intent-playground/   # Temporary intent leases & conflict handler
-│   ├── nav/                 # Responsive 3-zone navigation bar
-│   ├── qos-lab/             # Interactive QoS simulation centerpiece
-│   ├── sections/            # Problem visualizer, workflow, strengths, etc.
-│   └── verification/        # 5-stage verification & rollback timeline
-├── hooks/
-│   └── use-mobile.ts        # Responsive layout hook with useSyncExternalStore
-├── lib/
-│   ├── simulation/          # Pure deterministic queueing & policy simulation
-│   │   ├── constants.ts     # Seeded scenarios, workloads, module specs
-│   │   └── model.ts         # M/M/1/K bufferbloat & CAKE tin math
-│   └── types/
-│       └── index.ts         # TypeScript definitions
-└── tests/
-    └── simulation.test.ts   # 5 automated deterministic test suites
-```
+## Results
 
----
+Numbers are not written in this README. They are produced by `sudo ./demo.sh all` into
+`results/summary.json` and `results/report.html`, and shown on the dashboard's Experiments page.
 
-## License
+## Constraints from the brief
 
-MIT / Dual GPLv2 (for Linux kernel & OpenWrt integration compatibility).
+| Constraint | Where |
+|---|---|
+| No decryption / payload | 128-byte capture, header-only parser, `tests/test_privacy.py` |
+| Open enforcement | Linux tc (HTB, fq_codel, CAKE), nftables, conntrack |
+| IPv4 and IPv6 | nftables `inet` family; S1's call runs over IPv6 |
+| Rollback, no starvation | verifier + watchdog; HTB bulk floor |
+| Confidence + correction | calibrated probabilities, τ abstention, `PUT /api/flows/{id}/class` |
+| Reproducible data | scenario YAML, seeds, `data/flows_synthetic.csv`, pinned versions |
+| Emulation labelled | [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), dashboard, report |
+| Licences | [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) |
+| No secrets | `.env` is git-ignored; `.env.example` holds fictitious values |
+
+MIT licensed. See [LICENSE](LICENSE).

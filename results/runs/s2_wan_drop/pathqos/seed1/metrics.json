@@ -1,0 +1,32 @@
+{
+  "scenario": "s2_wan_drop",
+  "arm": "pathqos",
+  "seed": 1,
+  "duration_s": 70,
+  "call_p50_ms": 10.276063,
+  "call_p95_ms": 21.969263400000006,
+  "call_late_transient_pct": 4.195,
+  "call_late_steady_pct": 0.009,
+  "call_late_pct": 1.931,
+  "voice_mos": 4.189,
+  "call_family": "IPv4",
+  "drop_peak_ms": 758.1922569999999,
+  "drop_late_pct": 4.981,
+  "recovery_s": 3.17,
+  "recovered": true,
+  "bulk_mbps": 39.087,
+  "bulk_pct_of_link": 39.09,
+  "controller_cpu_pct": 10.0211,
+  "rate_changes": 19,
+  "rate_changes_per_min": 16.29,
+  "live_class_accuracy_pct": 83.3,
+  "live_class_decided_accuracy_pct": 100.0,
+  "live_class_unknown_pct": 16.7,
+  "live_class_n": 6,
+  "verifications": [
+    {
+      "outcome": "committed",
+      "reason": "lease L-0002 activated: work-call for laptop"
+    }
+  ]
+}

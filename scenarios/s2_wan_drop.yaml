@@ -1,0 +1,16 @@
+# S2: the WAN line rate drops from 100 to 20 Mbps during a call and a download, then recovers.
+name: s2_wan_drop
+title: "WAN drop 100 -> 20 -> 100 Mbps"
+duration_s: 70
+link_dl_mbps: 100
+link_ul_mbps: 20
+onset_s: 5
+drop_s: 25
+intents:
+  - {at_s: 0, device: laptop, goal: work-call, ttl_min: 10}
+flows:
+  - {kind: call, device: laptop, ipv6: false, start_s: 0, stop_s: 70, kbps: 2500}
+  - {kind: bulk, device: desktop, start_s: 5, stop_s: 70, streams: 4}
+events:
+  - {at_s: 25, set_link_dl_mbps: 20, set_link_ul_mbps: 20}
+  - {at_s: 50, set_link_dl_mbps: 100, set_link_ul_mbps: 20}

@@ -1,0 +1,13 @@
+# S1: a large ISO download starts while a work call is running. The call runs over IPv6.
+name: s1_iso_call
+title: "ISO download + work call"
+duration_s: 60
+link_dl_mbps: 100
+link_ul_mbps: 20
+onset_s: 10            # bulk download starts here; "transient" = first 30 s after this
+intents:
+  - {at_s: 0, device: laptop, goal: work-call, ttl_min: 10}
+flows:
+  - {kind: call, device: laptop, ipv6: true, start_s: 0, stop_s: 60, kbps: 2500}
+  - {kind: bulk, device: desktop, start_s: 10, stop_s: 60, streams: 4}
+events: []

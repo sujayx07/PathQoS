@@ -1,0 +1,9 @@
+{
+  "arms": ["fifo", "static-cake", "adaptive-cake", "rules", "pathqos"],
+  "scenarios": ["s1_iso_call", "s2_wan_drop", "s3_tv_gaming"],
+  "seeds": [1, 2, 3],
+  "seeds_note": "S1: seeds 1-3; S2 and S3: seed 1 (time-limited run)",
+  "aa": 3,
+  "wall_minutes": 32,
+  "finished": "2026-11-29"
+}

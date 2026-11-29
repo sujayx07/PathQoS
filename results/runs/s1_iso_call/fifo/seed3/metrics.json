@@ -1,0 +1,19 @@
+{
+  "scenario": "s1_iso_call",
+  "arm": "fifo",
+  "seed": 3,
+  "duration_s": 60,
+  "call_p50_ms": 151.251463,
+  "call_p95_ms": 167.73068705,
+  "call_late_transient_pct": 95.076,
+  "call_late_steady_pct": 100.0,
+  "call_late_pct": 97.082,
+  "voice_mos": 1.022,
+  "call_family": "IPv6",
+  "bulk_mbps": 92.839,
+  "bulk_pct_of_link": 92.84,
+  "controller_cpu_pct": 1.554,
+  "rate_changes": 0,
+  "rate_changes_per_min": 0.0,
+  "verifications": []
+}

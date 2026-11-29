@@ -1,0 +1,838 @@
+{
+  "generated": "2026-11-29 00:23:02",
+  "scenarios": {
+    "s1_iso_call": {
+      "title": "S1 \u00b7 ISO download + work call (call over IPv6)",
+      "arms": {
+        "fifo": {
+          "n": 3,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "call_p95_ms": {
+            "median": 168.404,
+            "ci95": [
+              167.731,
+              168.866
+            ],
+            "n": 3
+          },
+          "call_late_transient_pct": {
+            "median": 95.105,
+            "ci95": [
+              95.076,
+              95.351
+            ],
+            "n": 3
+          },
+          "call_late_steady_pct": {
+            "median": 100.0,
+            "ci95": [
+              100.0,
+              100.0
+            ],
+            "n": 3
+          },
+          "bulk_pct_of_link": {
+            "median": 92.84,
+            "ci95": [
+              92.84,
+              92.94
+            ],
+            "n": 3
+          },
+          "voice_mos": {
+            "median": 1.021,
+            "ci95": [
+              1.014,
+              1.022
+            ],
+            "n": 3
+          },
+          "controller_cpu_pct": {
+            "median": 1.599,
+            "ci95": [
+              1.554,
+              1.609
+            ],
+            "n": 3
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "static-cake": {
+          "n": 3,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "call_p95_ms": {
+            "median": 10.575,
+            "ci95": [
+              10.519,
+              10.6
+            ],
+            "n": 3
+          },
+          "call_late_transient_pct": {
+            "median": 0.01,
+            "ci95": [
+              0.0,
+              0.051
+            ],
+            "n": 3
+          },
+          "call_late_steady_pct": {
+            "median": 0.0,
+            "ci95": [
+              0.0,
+              0.015
+            ],
+            "n": 3
+          },
+          "bulk_pct_of_link": {
+            "median": 88.04,
+            "ci95": [
+              88.02,
+              88.06
+            ],
+            "n": 3
+          },
+          "voice_mos": {
+            "median": 4.374,
+            "ci95": [
+              4.371,
+              4.374
+            ],
+            "n": 3
+          },
+          "controller_cpu_pct": {
+            "median": 1.516,
+            "ci95": [
+              1.468,
+              1.634
+            ],
+            "n": 3
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "adaptive-cake": {
+          "n": 3,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "call_p95_ms": {
+            "median": 10.628,
+            "ci95": [
+              10.496,
+              10.707
+            ],
+            "n": 3
+          },
+          "call_late_transient_pct": {
+            "median": 0.01,
+            "ci95": [
+              0.0,
+              0.126
+            ],
+            "n": 3
+          },
+          "call_late_steady_pct": {
+            "median": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 3
+          },
+          "bulk_pct_of_link": {
+            "median": 85.12,
+            "ci95": [
+              85.1,
+              85.25
+            ],
+            "n": 3
+          },
+          "voice_mos": {
+            "median": 4.374,
+            "ci95": [
+              4.368,
+              4.374
+            ],
+            "n": 3
+          },
+          "controller_cpu_pct": {
+            "median": 1.657,
+            "ci95": [
+              1.628,
+              1.724
+            ],
+            "n": 3
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "rules": {
+          "n": 3,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "call_p95_ms": {
+            "median": 10.413,
+            "ci95": [
+              10.344,
+              10.738
+            ],
+            "n": 3
+          },
+          "call_late_transient_pct": {
+            "median": 0.01,
+            "ci95": [
+              0.0,
+              0.042
+            ],
+            "n": 3
+          },
+          "call_late_steady_pct": {
+            "median": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 3
+          },
+          "bulk_pct_of_link": {
+            "median": 85.14,
+            "ci95": [
+              85.04,
+              85.23
+            ],
+            "n": 3
+          },
+          "voice_mos": {
+            "median": 4.374,
+            "ci95": [
+              4.372,
+              4.374
+            ],
+            "n": 3
+          },
+          "controller_cpu_pct": {
+            "median": 14.654,
+            "ci95": [
+              14.57,
+              14.758
+            ],
+            "n": 3
+          },
+          "live_class_accuracy_pct": {
+            "median": 83.3,
+            "ci95": [
+              66.7,
+              83.3
+            ],
+            "n": 3
+          }
+        },
+        "pathqos": {
+          "n": 3,
+          "seeds": [
+            1,
+            2,
+            3
+          ],
+          "call_p95_ms": {
+            "median": 10.552,
+            "ci95": [
+              10.342,
+              10.733
+            ],
+            "n": 3
+          },
+          "call_late_transient_pct": {
+            "median": 0.01,
+            "ci95": [
+              0.0,
+              0.082
+            ],
+            "n": 3
+          },
+          "call_late_steady_pct": {
+            "median": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "n": 3
+          },
+          "bulk_pct_of_link": {
+            "median": 85.16,
+            "ci95": [
+              84.45,
+              85.25
+            ],
+            "n": 3
+          },
+          "voice_mos": {
+            "median": 4.374,
+            "ci95": [
+              4.37,
+              4.374
+            ],
+            "n": 3
+          },
+          "controller_cpu_pct": {
+            "median": 15.063,
+            "ci95": [
+              14.73,
+              19.433
+            ],
+            "n": 3
+          },
+          "live_class_accuracy_pct": {
+            "median": 83.3,
+            "ci95": [
+              83.3,
+              83.3
+            ],
+            "n": 3
+          }
+        }
+      }
+    },
+    "s2_wan_drop": {
+      "title": "S2 \u00b7 WAN drop 100 \u2192 20 \u2192 100 Mbps",
+      "arms": {
+        "fifo": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "drop_peak_ms": {
+            "median": 1360.152,
+            "ci95": null,
+            "n": 1
+          },
+          "drop_late_pct": {
+            "median": 100.0,
+            "ci95": null,
+            "n": 1
+          },
+          "recovered_runs": 0,
+          "recovery_s": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          },
+          "bulk_mbps": {
+            "median": 64.253,
+            "ci95": null,
+            "n": 1
+          },
+          "rate_changes_per_min": {
+            "median": 0.0,
+            "ci95": null,
+            "n": 1
+          },
+          "est_error_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          },
+          "controller_cpu_pct": {
+            "median": 1.564,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "static-cake": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "drop_peak_ms": {
+            "median": 809.805,
+            "ci95": null,
+            "n": 1
+          },
+          "drop_late_pct": {
+            "median": 99.855,
+            "ci95": null,
+            "n": 1
+          },
+          "recovered_runs": 0,
+          "recovery_s": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          },
+          "bulk_mbps": {
+            "median": 60.575,
+            "ci95": null,
+            "n": 1
+          },
+          "rate_changes_per_min": {
+            "median": 0.0,
+            "ci95": null,
+            "n": 1
+          },
+          "est_error_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          },
+          "controller_cpu_pct": {
+            "median": 1.588,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "adaptive-cake": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "drop_peak_ms": {
+            "median": 186.441,
+            "ci95": null,
+            "n": 1
+          },
+          "drop_late_pct": {
+            "median": 12.006,
+            "ci95": null,
+            "n": 1
+          },
+          "recovered_runs": 0,
+          "recovery_s": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          },
+          "bulk_mbps": {
+            "median": 39.813,
+            "ci95": null,
+            "n": 1
+          },
+          "rate_changes_per_min": {
+            "median": 16.29,
+            "ci95": null,
+            "n": 1
+          },
+          "est_error_pct": {
+            "median": 4.9,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 1.68,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "rules": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "drop_peak_ms": {
+            "median": 120.526,
+            "ci95": null,
+            "n": 1
+          },
+          "drop_late_pct": {
+            "median": 4.179,
+            "ci95": null,
+            "n": 1
+          },
+          "recovered_runs": 1,
+          "recovery_s": {
+            "median": 2.15,
+            "ci95": null,
+            "n": 1
+          },
+          "bulk_mbps": {
+            "median": 39.216,
+            "ci95": null,
+            "n": 1
+          },
+          "rate_changes_per_min": {
+            "median": 16.29,
+            "ci95": null,
+            "n": 1
+          },
+          "est_error_pct": {
+            "median": 5.05,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 9.436,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": 83.3,
+            "ci95": null,
+            "n": 1
+          }
+        },
+        "pathqos": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "drop_peak_ms": {
+            "median": 758.192,
+            "ci95": null,
+            "n": 1
+          },
+          "drop_late_pct": {
+            "median": 4.981,
+            "ci95": null,
+            "n": 1
+          },
+          "recovered_runs": 1,
+          "recovery_s": {
+            "median": 3.17,
+            "ci95": null,
+            "n": 1
+          },
+          "bulk_mbps": {
+            "median": 39.087,
+            "ci95": null,
+            "n": 1
+          },
+          "rate_changes_per_min": {
+            "median": 16.29,
+            "ci95": null,
+            "n": 1
+          },
+          "est_error_pct": {
+            "median": 4.75,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 10.021,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": 83.3,
+            "ci95": null,
+            "n": 1
+          }
+        }
+      }
+    },
+    "s3_tv_gaming": {
+      "title": "S3 \u00b7 3 TVs + gaming",
+      "arms": {
+        "fifo": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "game_rtt_p95_ms": {
+            "median": 339.455,
+            "ci95": null,
+            "n": 1
+          },
+          "game_late_pct": {
+            "median": 98.417,
+            "ci95": null,
+            "n": 1
+          },
+          "tv_min_mbps": {
+            "median": 9.122,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_tvs": {
+            "median": 0.996,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_demand_norm": {
+            "median": 0.989,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 1.165,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "static-cake": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "game_rtt_p95_ms": {
+            "median": 20.489,
+            "ci95": null,
+            "n": 1
+          },
+          "game_late_pct": {
+            "median": 0.036,
+            "ci95": null,
+            "n": 1
+          },
+          "tv_min_mbps": {
+            "median": 8.05,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_tvs": {
+            "median": 1.0,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_demand_norm": {
+            "median": 0.97,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 1.185,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "adaptive-cake": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "game_rtt_p95_ms": {
+            "median": 20.476,
+            "ci95": null,
+            "n": 1
+          },
+          "game_late_pct": {
+            "median": 0.072,
+            "ci95": null,
+            "n": 1
+          },
+          "tv_min_mbps": {
+            "median": 7.779,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_tvs": {
+            "median": 1.0,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_demand_norm": {
+            "median": 0.966,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 1.247,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": null,
+            "ci95": null,
+            "n": 0
+          }
+        },
+        "rules": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "game_rtt_p95_ms": {
+            "median": 20.297,
+            "ci95": null,
+            "n": 1
+          },
+          "game_late_pct": {
+            "median": 0.036,
+            "ci95": null,
+            "n": 1
+          },
+          "tv_min_mbps": {
+            "median": 3.076,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_tvs": {
+            "median": 0.997,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_demand_norm": {
+            "median": 0.68,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 8.824,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": 11.1,
+            "ci95": null,
+            "n": 1
+          }
+        },
+        "pathqos": {
+          "n": 1,
+          "seeds": [
+            1
+          ],
+          "game_rtt_p95_ms": {
+            "median": 20.331,
+            "ci95": null,
+            "n": 1
+          },
+          "game_late_pct": {
+            "median": 0.072,
+            "ci95": null,
+            "n": 1
+          },
+          "tv_min_mbps": {
+            "median": 10.604,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_tvs": {
+            "median": 1.0,
+            "ci95": null,
+            "n": 1
+          },
+          "jain_demand_norm": {
+            "median": 0.964,
+            "ci95": null,
+            "n": 1
+          },
+          "controller_cpu_pct": {
+            "median": 9.884,
+            "ci95": null,
+            "n": 1
+          },
+          "live_class_accuracy_pct": {
+            "median": 55.6,
+            "ci95": null,
+            "n": 1
+          }
+        }
+      }
+    }
+  },
+  "aa": {
+    "runs": 3,
+    "call_p95_ms": [
+      10.332,
+      10.325,
+      10.359
+    ],
+    "median_ms": 10.332,
+    "std_ms": 0.018,
+    "noise_band_ms": 0.036,
+    "definition": "noise band = 2 x standard deviation of call p95 across identical A/A runs"
+  },
+  "classifier": {
+    "ml_macro_f1": 0.9622102788041653,
+    "ml_gated_macro_f1": 0.9517219299058922,
+    "ml_unknown_rate": 0.07666666666666666,
+    "ml_ece": 0.014582381020526636,
+    "rules_macro_f1": 0.5473204217695574,
+    "rules_unknown_rate": 0.25722222222222224,
+    "tau": 0.75,
+    "dataset": {
+      "source": "synthetic flows from pathqos.traffic.models (seeded)",
+      "seed": 7,
+      "flows": 6000,
+      "per_class": 1500,
+      "test_fraction": 0.3,
+      "window_s": 3.0,
+      "file": "data/flows_synthetic.csv"
+    },
+    "model": {
+      "type": "RandomForest(200 trees, depth 14) + isotonic calibration (3-fold)",
+      "train_seconds": 1.25,
+      "inference_ms_per_flow": 103.255
+    },
+    "note": "Synthetic traffic only. Accuracy on real household traffic is not established."
+  },
+  "manifest": {
+    "arms": [
+      "fifo",
+      "static-cake",
+      "adaptive-cake",
+      "rules",
+      "pathqos"
+    ],
+    "scenarios": [
+      "s1_iso_call",
+      "s2_wan_drop",
+      "s3_tv_gaming"
+    ],
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "seeds_note": "S1: seeds 1-3; S2 and S3: seed 1 (time-limited run)",
+    "aa": 3,
+    "wall_minutes": 32,
+    "finished": "2026-11-29"
+  },
+  "faults": {
+    "trials": 1,
+    "bad_rate_rolled_back": 1,
+    "bad_rate_detect_s": 2.001,
+    "bad_rate_restore_s": 0.066,
+    "watchdog_safe_state_s": 1.564,
+    "watchdog_timeout_s": 1.5
+  }
+}

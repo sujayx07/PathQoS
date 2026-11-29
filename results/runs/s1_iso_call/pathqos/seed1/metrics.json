@@ -1,0 +1,28 @@
+{
+  "scenario": "s1_iso_call",
+  "arm": "pathqos",
+  "seed": 1,
+  "duration_s": 60,
+  "call_p50_ms": 10.135013,
+  "call_p95_ms": 10.55171665,
+  "call_late_transient_pct": 0.082,
+  "call_late_steady_pct": 0.0,
+  "call_late_pct": 0.049,
+  "voice_mos": 4.37,
+  "call_family": "IPv6",
+  "bulk_mbps": 84.451,
+  "bulk_pct_of_link": 84.45,
+  "controller_cpu_pct": 19.4331,
+  "rate_changes": 0,
+  "rate_changes_per_min": 0.0,
+  "live_class_accuracy_pct": 83.3,
+  "live_class_decided_accuracy_pct": 100.0,
+  "live_class_unknown_pct": 16.7,
+  "live_class_n": 6,
+  "verifications": [
+    {
+      "outcome": "committed",
+      "reason": "lease L-0002 activated: work-call for laptop"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "scenario": "s3_tv_gaming",
+  "arm": "fifo",
+  "seed": 1,
+  "duration_s": 60,
+  "tv_mbps": {
+    "tv-1": 9.122,
+    "tv-2": 9.51,
+    "tv-3": 10.674
+  },
+  "tv_late_segments_pct": {
+    "tv-1": 65.22,
+    "tv-2": 75.0,
+    "tv-3": 61.54
+  },
+  "game_rtt_p95_ms": 339.45517405000004,
+  "game_late_pct": 98.417,
+  "bulk_mbps": 19.692,
+  "bulk_pct_of_link": 39.38,
+  "tv_min_mbps": 9.122,
+  "jain_tvs": 0.9955,
+  "jain_demand_norm": 0.9892,
+  "controller_cpu_pct": 1.1645,
+  "rate_changes": 0,
+  "rate_changes_per_min": 0.0,
+  "verifications": []
+}
