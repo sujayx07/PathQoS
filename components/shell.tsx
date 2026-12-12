@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Activity, FlaskConical, Home, ListTree, ScrollText, Server } from 'lucide-react';
@@ -233,13 +234,5 @@ function TabBar({ path }: { path: string }) {
 }
 
 function Logo() {
-  return (
-    <span className="flex h-11 w-11 items-center justify-center rounded-[13px] bg-ink shadow-[0_8px_20px_-8px_rgba(0,0,0,.55)]" aria-hidden>
-      <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
-        <rect x="2" y="11" width="3.5" height="7" rx="1.75" fill="#fff" fillOpacity=".45" />
-        <rect x="8.25" y="7" width="3.5" height="11" rx="1.75" fill="#fff" fillOpacity=".72" />
-        <rect x="14.5" y="2" width="3.5" height="16" rx="1.75" fill="#34c759" />
-      </svg>
-    </span>
-  );
+  return <Image src="/logo.png" alt="" width={44} height={44} className="drop-shadow-[0_8px_14px_rgba(0,0,0,.35)]" aria-hidden priority />;
 }

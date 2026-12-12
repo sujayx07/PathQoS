@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Gauge, ListChecks, Radar, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -118,15 +119,7 @@ function Nav() {
 }
 
 function Mark({ size = 28 }: { size?: number }) {
-  return (
-    <span className="flex items-center justify-center rounded-[28%] bg-ink" style={{ width: size, height: size }} aria-hidden>
-      <svg width={size * 0.55} height={size * 0.55} viewBox="0 0 20 20" fill="none">
-        <rect x="2" y="11" width="3.5" height="7" rx="1.75" fill="#fff" fillOpacity=".45" />
-        <rect x="8.25" y="7" width="3.5" height="11" rx="1.75" fill="#fff" fillOpacity=".72" />
-        <rect x="14.5" y="2" width="3.5" height="16" rx="1.75" fill="#34c759" />
-      </svg>
-    </span>
-  );
+  return <Image src="/logo.png" alt="" width={size} height={size} className="shrink-0" aria-hidden priority />;
 }
 
 /** Fades content up once it scrolls into view. */
