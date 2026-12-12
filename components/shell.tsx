@@ -234,5 +234,5 @@ function TabBar({ path }: { path: string }) {
 }
 
 function Logo() {
-  return <Image src="/logo.png" alt="" width={44} height={44} className="drop-shadow-[0_8px_14px_rgba(0,0,0,.35)]" aria-hidden priority />;
+  return <Image src="/pathqos-mark.png" alt="" width={44} height={44} className="drop-shadow-[0_8px_14px_rgba(0,0,0,.35)]" aria-hidden priority />;
 }

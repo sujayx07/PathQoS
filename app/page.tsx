@@ -119,7 +119,7 @@ function Nav() {
 }
 
 function Mark({ size = 28 }: { size?: number }) {
-  return <Image src="/logo.png" alt="" width={size} height={size} className="shrink-0" aria-hidden priority />;
+  return <Image src="/pathqos-mark.png" alt="" width={size} height={size} className="shrink-0" aria-hidden priority />;
 }
 
 /** Fades content up once it scrolls into view. */
