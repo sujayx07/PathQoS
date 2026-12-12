@@ -14,7 +14,7 @@ const CTA = 'Open live dashboard';
 const PROOF = [
   { v: '16×', k: 'lower call delay', d: '168 → 10.6 ms p95' },
   { v: '4.37', k: 'call quality (MOS)', d: 'up from 1.02' },
-  { v: '17×', k: 'lower game lag', d: '339 → 20.3 ms p95' },
+  { v: '16×', k: 'lower game lag', d: '340 → 21.8 ms p95' },
   { v: '0.07 s', k: 'to undo a bad change', d: 'self-verified rollback' },
 ];
 
@@ -343,8 +343,8 @@ function HowItWorks() {
 
 const ROWS = [
   { t: 'Video call', u: 'ms p95 delay', a: 168, b: 10.6 },
-  { t: 'Online game', u: 'ms p95 lag', a: 339, b: 20.3 },
-  { t: 'Worst call spike', u: 'ms', a: 1360, b: 758 },
+  { t: 'Online game', u: 'ms p95 lag', a: 340, b: 21.8 },
+  { t: 'Call during a line drop', u: 'ms worst delay', a: 814, b: 126 },
 ];
 
 function Results() {
